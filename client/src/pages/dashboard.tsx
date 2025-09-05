@@ -23,14 +23,18 @@ export default function Dashboard() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div id="scraper" className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <ScrapingForm />
           <StatusPanel />
         </div>
 
         <RecentActivity />
-        <ReviewsDisplay />
-        <TechnicalSpecs />
+        <div id="database">
+          <ReviewsDisplay />
+        </div>
+        <div id="export">
+          <TechnicalSpecs />
+        </div>
 
         {/* Footer */}
         <footer className="bg-card border-t border-border mt-16">
