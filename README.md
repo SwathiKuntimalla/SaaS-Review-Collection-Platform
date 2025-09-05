@@ -21,6 +21,7 @@ cd saas-review-scraper
 ```
 
 ### 2. Install Dependencies
+Run this command in the **root folder of the project**.
 ```bash
 npm install
 ```
