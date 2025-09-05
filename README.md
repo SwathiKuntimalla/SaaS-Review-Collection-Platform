@@ -1,98 +1,137 @@
-# Overview
+# SaaS Review Scraper - Local Installation Guide
 
-This is a professional SaaS Review Scraper application built to collect and analyze product reviews from multiple sources including G2, Capterra, and TrustRadius. The application provides a comprehensive web scraping solution with a modern TypeScript-based full-stack architecture, featuring real-time progress tracking, data validation, and enterprise-grade error handling.
+A full-stack TypeScript application for scraping product reviews from G2, Capterra, and TrustRadius platforms.
 
-The system is designed to handle large-scale review collection operations with configurable scraping options, automated retry mechanisms, and flexible data export capabilities. It serves as a complete platform for SaaS companies and researchers to gather competitive intelligence and market insights from review platforms.
+## Prerequisites
 
-# User Preferences
+- **Node.js** (version 18 or higher) - [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js)
+- **Git** (optional, for cloning)
 
-Preferred communication style: Simple, everyday language.
+## Quick Start (5 minutes)
 
-# System Architecture
+### 1. Download/Clone the Project
+```bash
+# If you have the project files, navigate to the project directory
+cd saas-review-scraper
 
-## Frontend Architecture
-The client-side application is built with **React 18** and **TypeScript**, utilizing modern development patterns and tools:
-- **UI Framework**: React with functional components and hooks
-- **Styling**: Tailwind CSS with shadcn/ui component library for consistent design
-- **State Management**: TanStack React Query for server state management and caching
-- **Routing**: Wouter for lightweight client-side routing
-- **Form Handling**: React Hook Form with Zod validation
-- **Build Tool**: Vite for fast development and optimized production builds
+# OR if cloning from repository
+git clone <repository-url>
+cd saas-review-scraper
+```
 
-## Backend Architecture
-The server-side is implemented as a **Node.js Express** application with TypeScript:
-- **Runtime**: Node.js with ES modules
-- **Framework**: Express.js with middleware-based architecture
-- **API Design**: RESTful endpoints with proper HTTP status codes and error handling
-- **Background Processing**: Asynchronous job processing for web scraping tasks
-- **Logging**: Custom request/response logging with performance metrics
+### 2. Install Dependencies
+```bash
+npm install
+```
+This will install all required dependencies including:
+- React & TypeScript for frontend
+- Express.js for backend
+- Tailwind CSS for styling
+- All UI components and libraries
 
-## Data Storage Strategy
-The application uses a dual-storage approach:
-- **Development**: In-memory storage implementation for rapid development and testing
-- **Production Ready**: Drizzle ORM configured with PostgreSQL support via Neon Database
-- **Schema Management**: Type-safe database schemas with automatic migrations
-- **Data Models**: Users, Reviews, and Scraping Jobs with comprehensive metadata
+### 3. Start the Application
+```bash
+npm run dev
+```
 
-## Authentication & Session Management
-- **Session Storage**: PostgreSQL-backed sessions using connect-pg-simple
-- **User Management**: Secure password handling and user authentication
-- **API Security**: Session-based authentication for protected endpoints
+### 4. Access the Application
+- Open your browser and go to: **http://localhost:5000**
+- The application will be running with both frontend and backend
 
-## Web Scraping Engine
-The core scraping functionality is built with:
-- **Multi-Source Support**: G2, Capterra, and TrustRadius integration
-- **Rate Limiting**: Built-in delays and retry mechanisms to respect target site policies
-- **Data Validation**: Comprehensive validation and sanitization of scraped content
-- **Progress Tracking**: Real-time job status and progress reporting
-- **Error Recovery**: Automatic retry logic with exponential backoff
+## Project Structure
 
-## API Design Patterns
-- **RESTful Endpoints**: Clean API structure following REST principles
-- **Status Management**: Comprehensive job lifecycle management (pending, running, completed, failed, paused)
-- **Data Export**: JSON export functionality with filtering capabilities
-- **Error Handling**: Centralized error handling with proper HTTP status codes
+```
+saas-review-scraper/
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── components/     # UI components
+│   │   ├── pages/         # Application pages
+│   │   └── lib/           # Utilities
+├── server/                 # Express backend
+│   ├── services/          # Business logic
+│   ├── routes.ts          # API endpoints
+│   └── storage.ts         # Data storage
+├── shared/                 # Shared types/schemas
+└── package.json           # Dependencies
+```
 
-## Development Infrastructure
-- **Type Safety**: End-to-end TypeScript with shared schemas between client and server
-- **Code Quality**: ESLint and Prettier configuration for consistent code formatting
-- **Build Process**: Separate client and server build pipelines with optimization
-- **Hot Reloading**: Vite development server with HMR for rapid development
+## Features
 
-## Responsive Design
-- **Mobile-First**: Tailwind CSS with responsive breakpoints
-- **Component Library**: shadcn/ui components for consistent UX across devices
-- **Material Icons**: Google Material Icons for intuitive user interface
-- **Dark Mode**: Built-in theme switching capability
+✅ **Professional UI** - Clean, responsive Material Design interface  
+✅ **Multi-Platform Scraping** - G2, Capterra, TrustRadius support  
+✅ **Real-time Progress** - Live progress tracking during scraping  
+✅ **Data Validation** - Comprehensive input validation and error handling  
+✅ **Pagination Support** - Collects reviews across multiple pages  
+✅ **JSON Export** - Download scraped data in JSON format  
+✅ **Rate Limiting** - Built-in delays to respect target sites  
 
-# External Dependencies
+## Usage
 
-## Database Services
-- **Neon Database**: Serverless PostgreSQL hosting (@neondatabase/serverless)
-- **Drizzle ORM**: Type-safe database operations with automatic schema generation
-- **PostgreSQL**: Primary data storage with ACID compliance
+1. **Start a Scraping Job**
+   - Enter company name (e.g., "Salesforce", "HubSpot")
+   - Select platform (G2, Capterra, or TrustRadius)
+   - Choose date range for reviews
+   - Configure scraping options
 
-## UI/UX Libraries
-- **Radix UI**: Comprehensive set of accessible UI primitives for complex components
-- **Tailwind CSS**: Utility-first CSS framework for rapid styling
-- **Shadcn/ui**: Pre-built component library with consistent design patterns
-- **Material Icons**: Google's icon system for intuitive user interface elements
+2. **Monitor Progress**
+   - Watch real-time progress updates
+   - View reviews as they're collected
+   - Check job status and statistics
 
-## Development Tools
-- **Vite**: Next-generation frontend build tool with HMR and optimized bundling
-- **TypeScript**: Static type checking for both client and server code
-- **React Query**: Powerful data synchronization and caching for React applications
-- **Zod**: TypeScript-first schema validation for forms and API data
+3. **Export Data**
+   - Download results as JSON
+   - Filter by source, rating, or date
+   - View comprehensive review analytics
 
-## Runtime Dependencies
-- **Express.js**: Web application framework for Node.js
-- **React Hook Form**: Performant forms library with minimal re-renders
-- **Date-fns**: Modern JavaScript date utility library
-- **Class Variance Authority**: Utility for creating type-safe CSS class variants
+## Available Scripts
 
-## Monitoring & Analytics
-- **Replit Integration**: Development environment integration with runtime error handling
-- **Custom Logging**: Request/response logging with performance metrics
-- **Error Tracking**: Comprehensive error handling and reporting system
+- `npm run dev` - Start development server (frontend + backend)
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run check` - TypeScript type checking
 
-The application is architected to be highly maintainable, scalable, and production-ready, with clear separation of concerns between the frontend user interface, backend API, and data persistence layers.
+## Database
+
+The application uses **in-memory storage** by default, so no database setup is required for testing. Data will reset when you restart the application.
+
+## Troubleshooting
+
+**Port already in use?**
+```bash
+# Kill process on port 5000
+npx kill-port 5000
+npm run dev
+```
+
+**Dependencies not installing?**
+```bash
+# Clear npm cache and reinstall
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
+```
+
+**TypeScript errors?**
+```bash
+# Check for type errors
+npm run check
+```
+
+## Production Notes
+
+- For production deployment, configure a PostgreSQL database
+- Set environment variables for database connection
+- Use `npm run build` and `npm start` for production
+
+## Support
+
+If you encounter issues:
+1. Ensure Node.js 18+ is installed
+2. Check that port 5000 is available
+3. Try clearing npm cache and reinstalling dependencies
+4. Make sure all files are properly extracted/copied
+
+---
+
+**Ready to submit your task!** The application should now be running locally at http://localhost:5000

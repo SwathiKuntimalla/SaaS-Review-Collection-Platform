@@ -12,9 +12,9 @@ export function AppHeader() {
               </div>
               <h1 className="text-xl font-medium text-foreground">SaaS Review Scraper</h1>
             </div>
-            <span className="px-2 py-1 bg-success/10 text-success text-xs font-medium rounded-full">
+            {/* <span className="px-2 py-1 bg-success/10 text-success text-xs font-medium rounded-full">
               Production Ready
-            </span>
+            </span> */}
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { ScrapingForm } from "@/components/scraping-form";
 import { StatusPanel } from "@/components/status-panel";
 import { RecentActivity } from "@/components/recent-activity";
 import { ReviewsDisplay } from "@/components/reviews-display";
-import { TechnicalSpecs } from "@/components/technical-specs";
+// import { TechnicalSpecs } from "@/components/technical-specs";
 
 export default function Dashboard() {
   return (
@@ -33,7 +33,7 @@ export default function Dashboard() {
           <ReviewsDisplay />
         </div>
         <div id="export">
-          <TechnicalSpecs />
+          {/* <TechnicalSpecs /> */}
         </div>
 
         {/* Footer */}
